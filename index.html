@@ -468,5 +468,30 @@ var WHEN = new Date("2027-01-26T11:30:00+05:30");
 })();
 </script>
 
+<audio id="bgMusic" loop preload="auto">
+    <source src="./wedding-music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const music = document.getElementById("bgMusic");
+let musicStarted = false;
+
+// Start music on the first touch or click anywhere
+function startMusic() {
+    if (musicStarted) return;
+
+    music.play().then(() => {
+        musicStarted = true;
+    }).catch(error => {
+        console.log("Music playback could not start:", error);
+    });
+}
+
+document.addEventListener("touchstart", startMusic, { once: true });
+document.addEventListener("click", startMusic, { once: true });
+</script>
+</body>
+</html>
+
 
 </body></html>
